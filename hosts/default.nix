@@ -4,7 +4,7 @@ let
   system = "x86_64-linux";
   pkgs = inputs.nixpkgs.legacyPackages.${system};
   inherit (inputs.nixpkgs.lib) nixosSystem;
-  inherit (inputs) home-manager drawterm;
+  inherit (inputs) home-manager drawterm floorp;
 in builtins.mapAttrs (name: value:
   nixosSystem {
     inherit system;

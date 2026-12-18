@@ -17,6 +17,7 @@ in builtins.mapAttrs (name: value:
         home-manager.extraSpecialArgs = { 
           inherit (value) user;
           drawterm = drawterm.packages.${system}.default;
+          floorp = floorp.packages.${system}.default;
         };
         home-manager.users.${value.user} = {
           imports = [(import ../modules/home/${value.hardware})];

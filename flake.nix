@@ -7,13 +7,17 @@
       url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    floorp = {
+      url = "github:Floorp-Projects/Floorp-Nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     drawterm = {
       url = "github:ChristopherSegale/drawterm-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 
-  outputs = inputs @ { self, nixpkgs, home-manager, drawterm }: {
+  outputs = inputs @ { self, nixpkgs, home-manager, floorp, drawterm }: {
     nixosConfigurations = (
       import ./hosts inputs
     );

@@ -1,4 +1,4 @@
-{ config, pkgs, user, drawterm, ... }:
+{ config, pkgs, user, drawterm, floorp, ... }:
 
 {
   imports = [
@@ -19,7 +19,7 @@
     homeDirectory = "/home/${user}";
     stateVersion = "25.05";
 
-    packages = [ pkgs.dosbox-x drawterm ];
+    packages = [ pkgs.dosbox-x drawterm floorp ];
   };
 
   programs = {
